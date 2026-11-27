@@ -1,7 +1,9 @@
 package com.aldisued.iot.monitoring.service;
 
 import com.aldisued.iot.monitoring.dto.SensorReadingDto;
+import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.entity.SensorReading;
+import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import org.springframework.stereotype.Service;
@@ -19,8 +21,20 @@ public class SensorReadingService {
   }
 
   public SensorReading saveSensorReading(SensorReadingDto sensorReadingDto) {
-    //TODO: Task 3
-    return null;
+    Sensor sensor = sensorRepository.findById(sensorReadingDto.sensorId())
+            .orElseThrow(SensorNotFoundException::new);
+
+    SensorReading sensorReading = sensorReadingFromDto(sensorReadingDto, sensor);
+    sensorReadingRepository.saveAndFlush(sensorReading);
+
+    return sensorReading;
   }
 
+  private SensorReading sensorReadingFromDto(SensorReadingDto sensorReadingDto, Sensor sensor) {
+    return new SensorReading(
+            sensorReadingDto.value(),
+            sensorReadingDto.timestamp(),
+            sensor
+    );
+  }
 }
