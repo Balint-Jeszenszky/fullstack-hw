@@ -27,6 +27,13 @@ public class CommonExceptionHandler {
                 .body(responseFromType(ex.getType()));
     }
 
+    @ExceptionHandler
+    public ResponseEntity<ErrorResponse> handleNotFoundException(IotApplicationException ex) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(responseFromType(ex.getType()));
+    }
+
     private ErrorResponse responseFromType(IotApplicationExceptionType type) {
         return new ErrorResponse(type.getCode(), type.getDescription());
     }
