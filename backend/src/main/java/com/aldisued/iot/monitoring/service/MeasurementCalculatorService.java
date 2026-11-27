@@ -8,8 +8,19 @@ import org.springframework.stereotype.Service;
 public class MeasurementCalculatorService {
 
   public List<Double> filterByAverageDeviation(List<Double> values, Double deviation) {
-    // TODO: Task 9
-    return List.of();
+    if (deviation < 0 ||  deviation > 1) {
+      throw new IllegalArgumentException("deviation must be between 0 and 1");
+    }
+
+    if (values == null || values.isEmpty()) {
+      return List.of();
+    }
+
+    double average = values.stream().mapToDouble(Double::doubleValue).average().orElseThrow();
+    double minAllowed = average - average * deviation;
+    double maxAllowed = average + average * deviation;
+
+    return values.stream().filter(v -> v > minAllowed && v < maxAllowed).toList();
   }
 
   public List<Double> getMovingAverage(List<Double> data, int windowSize) {
