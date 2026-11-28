@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import HomePage from "./pages/HomePage"
 import MainNavbar from "./components/navbar"
 import SensorPage from "./pages/sensors/SensorPage"
+import SensorReadingsPage from "./pages/sensor-readings/SensorReadingsPage"
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/sensors" element={<SensorPage />} />
+          <Route path="/sensors/:id" element={<SensorReadingsPage />} />
         </Routes>
       </Container>
     </BrowserRouter>
