@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage"
 import MainNavbar from "./components/navbar"
 import SensorPage from "./pages/sensors/SensorPage"
 import SensorReadingsPage from "./pages/sensor-readings/SensorReadingsPage"
+import AlertsPage from "./pages/alerts/AlertsPage"
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/sensors" element={<SensorPage />} />
           <Route path="/sensors/:id" element={<SensorReadingsPage />} />
+          <Route path="/alerts" element={<AlertsPage />} />
         </Routes>
       </Container>
     </BrowserRouter>

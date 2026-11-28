@@ -12,6 +12,7 @@
 ## Mocked endpoints
 
 - GET /sensors not implemented, mock data is used. Expected data: List of [Sensor](./src/types/sensor.ts)
+- GET /alerts is not implemented, mock data is returned. Expected data: List of [Alert](./src/types/alert.ts)
 
 ## How to run
 
