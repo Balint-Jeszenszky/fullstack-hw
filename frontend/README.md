@@ -26,3 +26,4 @@
   - instead of polling server sent events is a good alternative, the connection with the backend stays open and the backend can push updates in real time
   - if the system will be extended with two way real time communication in the future, then websockets can be a better option instead of websockets
 - instead of defining the APIs manually, OpenAPI is a good way to create an API documentation and generate server and client syde code from it. This improves consistency between the frontend and backend implementation and reduces development time
+- I implemented the backend in a way that it returns error codes, the frontend can look up human readable messages to these. The backend returns an error description too, but this can't be translated for the clients language. The code helps translating the errors if the app has multiple languages in the future. 
