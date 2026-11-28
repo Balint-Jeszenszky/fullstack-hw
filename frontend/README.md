@@ -19,3 +19,10 @@
 - run the backend as described in the [TASK.md](./TASK.md)
 - run `npm install` to install the dependencies, you will need node.js for this (I used v26, the latest LTS version)
 - run `npm run dev` if you want to run the development server
+
+## Improvement possibilities
+
+- refreshing data
+  - instead of polling server sent events is a good alternative, the connection with the backend stays open and the backend can push updates in real time
+  - if the system will be extended with two way real time communication in the future, then websockets can be a better option instead of websockets
+- instead of defining the APIs manually, OpenAPI is a good way to create an API documentation and generate server and client syde code from it. This improves consistency between the frontend and backend implementation and reduces development time
