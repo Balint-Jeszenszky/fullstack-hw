@@ -1,0 +1,16 @@
+# IoT Monitoring Dashboard
+
+## Decisions
+
+- The application was initialized with Vite using the react-ts template
+  - this template configures the project with typescript to ensure type safety
+- for HTTP requests, the `axios` package was installed, it also supports typescript, the request and response types can be defined
+- added `bootstrap` library for a consistent and responsive designe
+- for styles I configured scss
+- `react-router-dom` is used for rooting
+
+## How to run
+
+- run the backend as described in the [TASK.md](./TASK.md)
+- run `npm install` to install the dependencies, you will need node.js for this (I used v26, the latest LTS version)
+- run `npm run dev` if you want to run the development server
