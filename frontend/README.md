@@ -9,6 +9,10 @@
 - for styles I configured scss
 - `react-router-dom` is used for rooting
 
+## Mocked endpoints
+
+- GET /sensors not implemented, mock data is used. Expected data: List of [Sensor](./src/types/sensor.ts)
+
 ## How to run
 
 - run the backend as described in the [TASK.md](./TASK.md)

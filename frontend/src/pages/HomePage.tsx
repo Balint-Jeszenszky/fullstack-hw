@@ -1,8 +1,11 @@
+import { Link } from "react-router-dom";
 
 function HomePage() {
   return (
     <div>
-      Home
+      <Link to="/sensors" className="btn btn-primary">
+        Sensors
+      </Link>
     </div>
   );
 }
