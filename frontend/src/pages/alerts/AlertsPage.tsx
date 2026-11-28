@@ -1,17 +1,26 @@
 import { useEffect } from "react";
 import { useAlerts } from "../../hooks/useAlerts";
+import { ErrorModal } from "../../components/ErrorModal";
 
 function AlertsPage() {
-  const { alerts, loading, refetch } = useAlerts();
+  const { alerts, loading, refetch, error } = useAlerts();
 
   useEffect(() => {
+    if (error) {
+      return;
+    }
+
     const intervalId = setInterval(refetch, 5000);
     return () => clearInterval(intervalId);
-  }, [refetch]);
+  }, [refetch, error]);
 
   return (
     <>
       <h2 className="mb-4">Alerts</h2>
+
+      {error && (
+        <ErrorModal show={!!error} message={error.description} code={error.code} closeText="Retry" onClose={refetch} />
+      )}
 
       {loading && (
         <div className="spinner-border fg-primary" role="status">

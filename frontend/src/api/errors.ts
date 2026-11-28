@@ -4,10 +4,10 @@ import { ApiError, type BackendErrorBody } from "../types/apiError";
 export const ERROR_CODE_MESSAGES: Record<string, string> = {
   NETWORK_ERROR: 'Unable to reach the server. Check your network connection.',
   UNKNOWN_ERROR: 'An unexpected error occurred. Please try again.',
-  E001: 'Sensor not found',
-  E002: 'Sensor name not set',
-  E003: 'Sensor name already exists',
-  E004: 'Alert  not found',
+  E0001: 'Sensor not found',
+  E0002: 'Sensor name not set',
+  E0003: 'Sensor name already exists',
+  E0004: 'Alert  not found',
 } as const;
 
 export const toApiError = (error: unknown): ApiError => {

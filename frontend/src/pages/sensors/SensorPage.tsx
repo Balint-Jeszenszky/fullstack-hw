@@ -1,24 +1,26 @@
 import { useNavigate } from "react-router-dom";
-import type { Sensor } from "../../types/sensor";
-
-const mockSensorData: Sensor[] = [
-  {
-    id: '7a503146-8b86-4f07-8fbd-72c877c34384',
-    name: 'Sensor 1',
-    type: 'TEMPERATURE'
-  },
-  {
-    id: '67945a41-4638-4c67-909b-60bbb4af5586',
-    name: 'Sensor 2',
-    type: 'HUMIDITY'
-  }
-]
+import { useSensors } from "../../hooks/useSensors";
+import { ErrorModal } from "../../components/ErrorModal";
 
 function SensorPage() {
+  const { sensors, loading, error, refetch } = useSensors();
   const navigate = useNavigate();
 
   return (
-    <table className="table table-hover">
+     <>
+      <h2 className="mb-4">Sensors</h2>
+
+      {error && (
+        <ErrorModal show={!!error} message={error.description} code={error.code} closeText="Retry" onClose={refetch} />
+      )}
+      
+      {loading && (
+        <div className="spinner-border fg-primary" role="status">
+          <span className="visually-hidden">Loading…</span>
+        </div>
+      )}
+
+      <table className="table table-hover">
         <thead>
           <tr>
             <th>Name</th>
@@ -26,7 +28,7 @@ function SensorPage() {
           </tr>
         </thead>
         <tbody>
-          {mockSensorData.map((sensor) => (
+          {sensors.map((sensor) => (
             <tr
               key={sensor.id}
               onClick={() => navigate(`./${sensor.id}`)}
@@ -38,6 +40,7 @@ function SensorPage() {
           ))}
         </tbody>
       </table>
+    </>
   );
 }
 

@@ -4,11 +4,12 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 import type { SensorReading } from "../../types/sensorReading";
 import { useCreateSensorReading } from "../../hooks/useCreateSensorReading";
+import { ErrorModal } from "../../components/ErrorModal";
 
 function SensorReadingsPage() {
   const { id: sensorId } = useParams<{ id: string }>();
   const [showModal, setShowModal] = useState<boolean>(false);
-  const { createSensorReading } = useCreateSensorReading();
+  const { createSensorReading, error, clearError } = useCreateSensorReading();
 
   const openForm = () => {
     setShowModal(true);
@@ -25,14 +26,17 @@ function SensorReadingsPage() {
 
     createSensorReading({
       sensorId,
-      ...reading
-    })
+      ...reading,
+    });
 
     setShowModal(false);
   }
 
   return (
     <>
+      {error && (
+        <ErrorModal show={!!error} message={error.description} code={error.code} closeText="Ok" onClose={clearError} />
+      )}
       <SensorReadingForm show={showModal} onCancel={cancelSaveReading} onSave={saveReading} />
       <h2>Sensor readings</h2>
       <Button onClick={openForm}>Add new reading</Button>
