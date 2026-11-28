@@ -5,7 +5,7 @@ import { useState } from "react";
 interface SensorReadingFormProps {
   show: boolean;
   onCancel: () => void;
-  onSave: (reading: Partial<SensorReading>) => void
+  onSave: (reading: Omit<SensorReading, 'sensorId'>) => void
 }
 
 export const SensorReadingForm: React.FC<SensorReadingFormProps> = ({

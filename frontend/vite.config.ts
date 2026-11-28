@@ -11,4 +11,12 @@ export default defineConfig({
       },
     },
   },
+  server: {
+    proxy: {
+      '/sensor-readings': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
 })
