@@ -10,7 +10,8 @@ export const alertsService = {
       // const response = await apiClient.get<Alert[]>(API_ROUTES.alerts);
       // return response.data;
 
-      //returning mock data
+      //returning mock data and simulate loading
+      await new Promise(r => setTimeout(r, 300));
       return [
         {
           sensorId: '7a503146-8b86-4f07-8fbd-72c877c34384',

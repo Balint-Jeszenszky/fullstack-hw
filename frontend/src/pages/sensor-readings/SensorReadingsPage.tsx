@@ -37,7 +37,7 @@ function SensorReadingsPage() {
       {error && (
         <ErrorModal show={!!error} message={error.description} code={error.code} closeText="Ok" onClose={clearError} />
       )}
-      <SensorReadingForm show={showModal} onCancel={cancelSaveReading} onSave={saveReading} />
+      {showModal && (<SensorReadingForm onCancel={cancelSaveReading} onSave={saveReading} />)}
       <h2>Sensor readings</h2>
       <Button onClick={openForm}>Add new reading</Button>
     </>

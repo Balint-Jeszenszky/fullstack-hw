@@ -6,6 +6,9 @@ function HomePage() {
       <Link to="/sensors" className="btn btn-primary">
         Sensors
       </Link>
+      <Link to="/alerts" className="btn btn-primary ms-2">
+        Alerts
+      </Link>
     </div>
   );
 }

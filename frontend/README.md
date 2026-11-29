@@ -8,6 +8,7 @@
 - added `bootstrap` library for a consistent and responsive designe
 - for styles I configured scss
 - `react-router-dom` is used for rooting
+- the app uses hash router because both the backend and frontend has a `/sensors` and `/alerts` paths, which can collide when using browser router
 
 ## Mocked endpoints
 
@@ -19,6 +20,8 @@
 - run the backend as described in the [TASK.md](./TASK.md)
 - run `npm install` to install the dependencies, you will need node.js for this (I used v26, the latest LTS version)
 - run `npm run dev` if you want to run the development server
+- to try the production build run `npm run build` and copy the content of the dist folder to the backend's resources/static folder (you need to create the static folder)
+  - alternatively you can deploy it to a webserver, but pay attention to configure a proxy that sends the API requests to the backend or chenge the `BASE_URL` in [endpoints.ts](./src/api/endpoints.ts) to the backend's address and configure CORS on the backend
 - run `npm test` to run the tests
 
 ## Improvement possibilities

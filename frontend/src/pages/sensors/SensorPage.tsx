@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useSensors } from "../../hooks/useSensors";
 import { ErrorModal } from "../../components/ErrorModal";
+import { Spinner } from "react-bootstrap";
 
 function SensorPage() {
   const { sensors, loading, error, refetch } = useSensors();
@@ -15,9 +16,7 @@ function SensorPage() {
       )}
       
       {loading && (
-        <div className="spinner-border fg-primary" role="status">
-          <span className="visually-hidden">Loading…</span>
-        </div>
+        <Spinner />
       )}
 
       <table className="table table-hover">

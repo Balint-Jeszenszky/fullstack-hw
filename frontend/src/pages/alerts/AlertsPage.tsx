@@ -1,9 +1,12 @@
 import { useEffect } from "react";
 import { useAlerts } from "../../hooks/useAlerts";
 import { ErrorModal } from "../../components/ErrorModal";
+import { useSensors } from "../../hooks/useSensors";
+import { Spinner } from "react-bootstrap";
 
 function AlertsPage() {
-  const { alerts, loading, refetch, error } = useAlerts();
+  const { alerts, loading: alertsLoading, refetch, error } = useAlerts();
+  const { sensors, loading: sensorsLoading } = useSensors();
 
   useEffect(() => {
     if (error) {
@@ -22,13 +25,11 @@ function AlertsPage() {
         <ErrorModal show={!!error} message={error.description} code={error.code} closeText="Retry" onClose={refetch} />
       )}
 
-      {loading && (
-        <div className="spinner-border fg-primary" role="status">
-          <span className="visually-hidden">Loading…</span>
-        </div>
+      {alertsLoading && sensorsLoading && (
+        <Spinner />
       )}
 
-      {!loading && (
+      {!(alertsLoading && sensorsLoading) && (
         <table className="table table-hover">
           <thead>
             <tr>
@@ -44,7 +45,7 @@ function AlertsPage() {
                 className="cursor-pointer"
               >
                 <td>{alert.message}</td>
-                <td>{alert.sensorId}</td>
+                <td>{sensors.find(s => s.id === alert.sensorId)?.name ?? `SensorId: ${alert.sensorId}`}</td>
                 <td>{alert.timestamp}</td>
               </tr>
             ))}

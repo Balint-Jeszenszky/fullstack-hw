@@ -1,5 +1,5 @@
 import { Container } from "react-bootstrap"
-import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { HashRouter, Route, Routes } from "react-router-dom"
 import HomePage from "./pages/HomePage"
 import MainNavbar from "./components/MainNavbar"
 import SensorPage from "./pages/sensors/SensorPage"
@@ -9,7 +9,7 @@ import AlertsPage from "./pages/alerts/AlertsPage"
 function App() {
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <MainNavbar />
 
       <Container>
@@ -20,7 +20,7 @@ function App() {
           <Route path="/alerts" element={<AlertsPage />} />
         </Routes>
       </Container>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
