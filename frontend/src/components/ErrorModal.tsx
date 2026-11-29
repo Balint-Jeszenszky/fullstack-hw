@@ -1,6 +1,6 @@
 import { Button, Modal } from "react-bootstrap";
 
-interface ErrorModalProps {
+export interface ErrorModalProps {
   show: boolean;
   title?: string;
   message?: string;

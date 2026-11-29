@@ -19,6 +19,7 @@
 - run the backend as described in the [TASK.md](./TASK.md)
 - run `npm install` to install the dependencies, you will need node.js for this (I used v26, the latest LTS version)
 - run `npm run dev` if you want to run the development server
+- run `npm test` to run the tests
 
 ## Improvement possibilities
 
