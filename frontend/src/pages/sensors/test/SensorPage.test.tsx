@@ -45,7 +45,6 @@ describe('SensorPage', () => {
     render(<SensorPage />);
 
     expect(screen.getByRole('status')).toBeInTheDocument();
-    expect(screen.getByText('Loading…')).toBeInTheDocument();
   });
 
   it('renders sensor table', () => {

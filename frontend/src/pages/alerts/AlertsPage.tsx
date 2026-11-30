@@ -26,7 +26,7 @@ function AlertsPage() {
       )}
 
       {alertsLoading && sensorsLoading && (
-        <Spinner />
+        <Spinner role="status" />
       )}
 
       {!(alertsLoading && sensorsLoading) && (

@@ -16,29 +16,31 @@ function SensorPage() {
       )}
       
       {loading && (
-        <Spinner />
+        <Spinner role="status" />
       )}
 
-      <table className="table table-hover">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Type</th>
-          </tr>
-        </thead>
-        <tbody>
-          {sensors.map((sensor) => (
-            <tr
-              key={sensor.id}
-              onClick={() => navigate(`./${sensor.id}`)}
-              className="cursor-pointer"
-            >
-              <td>{sensor.name}</td>
-              <td>{sensor.type}</td>
+      {!loading && (
+        <table className="table table-hover">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {sensors.map((sensor) => (
+              <tr
+                key={sensor.id}
+                onClick={() => navigate(`./${sensor.id}`)}
+                className="cursor-pointer"
+              >
+                <td>{sensor.name}</td>
+                <td>{sensor.type}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </>
   );
 }
